@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Donate to Travis Manion Foundation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #b5963e;
+      --dark: #1a1a1a;
+      --white: #ffffff;
+      --light-gray: #f5f5f5;
+      --border: #e0e0e0;
+      --text: #333333;
+      --text-light: #555555;
+    }
+
+    body {
+      font-family: 'Open Sans', sans-serif;
+      color: var(--text);
+      background: #fff;
+    }
+
+    /* ── HEADER ── */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 32px;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-icon {
+      width: 44px;
+      height: 44px;
+    }
+
+    .currency-select {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-size: 14px;
+      background: #fff;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .currency-select select {
+      border: none;
+      background: transparent;
+      font-size: 14px;
+      font-family: inherit;
+      cursor: pointer;
+      outline: none;
+      color: var(--text);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      background: #111;
+      min-height: 560px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 30% 50%, rgba(50,40,20,0.7) 0%, rgba(10,10,10,0.95) 70%),
+                  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.18'/%3E%3C/svg%3E");
+      background-size: cover;
+      z-index: 0;
+    }
+
+    /* Splatter/texture dots */
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle, rgba(255,255,255,0.04) 1px, transparent 1px),
+        radial-gradient(circle, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 18px 18px, 37px 37px;
+      background-position: 0 0, 9px 9px;
+      z-index: 0;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 60px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 48px;
+    }
+
+    .hero-text {
+      flex: 1;
+      max-width: 480px;
+    }
+
+    .hero-text h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 40px;
+      line-height: 1.2;
+      color: var(--gold);
+      margin-bottom: 24px;
+    }
+
+    .hero-text p {
+      color: rgba(255,255,255,0.82);
+      font-size: 14px;
+      line-height: 1.75;
+      margin-bottom: 16px;
+    }
+
+    /* ── DONATION CARD ── */
+    .donation-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 28px 28px 32px;
+      width: 340px;
+      flex-shrink: 0;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.35);
+    }
+
+    .donation-card h2 {
+      font-size: 17px;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 20px;
+      color: var(--dark);
+    }
+
+    .tab-row {
+      display: flex;
+      background: #f0f0f0;
+      border-radius: 8px;
+      padding: 3px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      background: transparent;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .tab-btn.active {
+      background: var(--gold);
+      color: #fff;
+    }
+
+    .tab-btn:not(.active) {
+      color: #555;
+    }
+
+    .amount-label {
+      font-size: 13px;
+      color: #555;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .amount-label strong {
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    .amount-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .amount-btn {
+      padding: 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      background: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--dark);
+      transition: all 0.2s;
+    }
+
+    .amount-btn.selected {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #fff;
+    }
+
+    .amount-btn:hover:not(.selected) {
+      border-color: var(--gold);
+    }
+
+    .custom-amount {
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .custom-amount-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .currency-tag {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    .flag {
+      font-size: 16px;
+    }
+
+    .currency-sub {
+      font-size: 11px;
+      color: #888;
+    }
+
+    .amount-value {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    .amount-input {
+      width: 110px;
+      border: none;
+      outline: none;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--dark);
+      text-align: right;
+      background: transparent;
+      padding: 0;
+    }
+
+    .amount-input::-webkit-outer-spin-button,
+    .amount-input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .amount-input[type="number"] {
+      -moz-appearance: textfield;
+      appearance: textfield;
+    }
+
+    .dedicate-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+      font-size: 13px;
+      color: #555;
+    }
+
+    .dedicate-row input[type="checkbox"] {
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+      accent-color: var(--gold);
+    }
+
+    .info-icon {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1.5px solid #999;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      color: #999;
+      cursor: help;
+    }
+
+    .donate-btn {
+      width: 100%;
+      padding: 16px;
+      background: var(--dark);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      letter-spacing: 0.5px;
+      transition: background 0.2s;
+    }
+
+    .donate-btn:hover {
+      background: #333;
+    }
+
+    .donate-message {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #b00020;
+      min-height: 16px;
+      text-align: center;
+    }
+
+    /* ── PROMO SECTION ── */
+    .promo-section {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 64px 32px;
+      display: flex;
+      align-items: center;
+      gap: 80px;
+    }
+
+    .promo-left {
+      flex: 1;
+    }
+
+    .promo-left p {
+      font-size: 24px;
+      line-height: 1.5;
+      color: var(--dark);
+    }
+
+    .promo-left a {
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .promo-right {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .badges-row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.3;
+      min-width: 70px;
+      min-height: 70px;
+      color: #444;
+    }
+
+    .badge-candid {
+      border-color: #c5a84f;
+      color: #c5a84f;
+    }
+
+    .badge-great {
+      background: #e8411d;
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 72px;
+      height: 72px;
+      min-width: unset;
+      min-height: unset;
+      padding: 6px;
+      font-size: 8px;
+    }
+
+    .badge-cn {
+      border-color: #003087;
+      color: #003087;
+    }
+
+    .badge-ee {
+      background: #2d5a27;
+      color: #fff;
+      border: none;
+    }
+
+    .hat-img {
+      width: 100%;
+      max-width: 340px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+
+    .hat-placeholder {
+      width: 340px;
+      height: 200px;
+      border-radius: 8px;
+      background: #c8b99a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #6b5c40;
+      font-size: 13px;
+      text-align: center;
+      gap: 8px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hat-placeholder::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #d4c49a 0%, #a89060 60%, #8a7245 100%);
+    }
+
+    .hat-placeholder-inner {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+
+    /* ── FAQ ── */
+    .faq-section {
+      max-width: 480px;
+    }
+
+    .faq-section h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--dark);
+    }
+
+    .faq-item {
+      border-top: 1px solid var(--border);
+      padding: 14px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .faq-item:last-child {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faq-item span {
+      font-size: 13px;
+      color: var(--dark);
+      font-weight: 400;
+      max-width: 90%;
+    }
+
+    .faq-chevron {
+      font-size: 16px;
+      color: #888;
+    }
+
+    /* ── PROMO LAYOUT INNER ── */
+    .promo-left-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #2a2a2a;
+      color: #ccc;
+      padding: 40px 32px 24px;
+    }
+
+    .footer-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .footer-left {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .footer-logo-icon {
+      width: 36px;
+      height: 36px;
+      opacity: 0.8;
+    }
+
+    .footer-org-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .footer-address {
+      font-size: 12px;
+      line-height: 1.6;
+      color: #aaa;
+    }
+
+    .footer-address a {
+      color: #c5a84f;
+      text-decoration: none;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .social-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: #444;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      color: #ccc;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .social-icon:hover { background: #555; }
+
+    .footer-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+
+    .footer-support-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .footer-support-email {
+      font-size: 13px;
+      color: #aaa;
+    }
+
+    .footer-bottom {
+      max-width: 1140px;
+      margin: 24px auto 0;
+      padding-top: 16px;
+      border-top: 1px solid #444;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-bottom p {
+      font-size: 11px;
+      color: #777;
+    }
+
+    .footer-bottom a {
+      color: #888;
+      text-decoration: none;
+    }
+
+    .footer-bottom a:hover { color: #ccc; }
+
+    /* ── STICKY DONATE BTN ── */
+    .sticky-donate {
+      position: fixed;
+      bottom: 20px;
+      right: 24px;
+      background: #e53935;
+      color: #fff;
+      border: none;
+      border-radius: 24px;
+      padding: 12px 22px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 16px rgba(229,57,53,0.4);
+      z-index: 999;
+      transition: background 0.2s;
+    }
+
+    .sticky-donate:hover { background: #c62828; }
+
+    /* ── DIVIDER ── */
+    .section-divider {
+      border: none;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .donation-card {
+        width: 100%;
+        max-width: 100%;
+      }
+      .promo-section {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">
+      <!-- SVG Shield Logo -->
+      <svg class="logo-icon" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M22 2L4 10v14c0 10 8 18 18 20 10-2 18-10 18-20V10L22 2z" fill="#1a1a1a" stroke="#b5963e" stroke-width="1.5"/>
+        <text x="22" y="29" text-anchor="middle" font-family="serif" font-size="14" font-weight="bold" fill="#b5963e">T</text>
+      </svg>
+    </div>
+    <div class="currency-select">
+      <span>🇧🇷</span>
+      <select id="currency-select" aria-label="Currency">
+        <option value="brl">BRL | Brazilian Real</option>
+        <option value="usd">USD | US Dollar</option>
+        <option value="eur">EUR | Euro</option>
+      </select>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <!-- Left text -->
+      <div class="hero-text">
+        <h1>Donate to Support Veterans and Families of the Fallen</h1>
+        <p>When veterans take off the uniform, many report feeling lost without the meaning, relationships, and opportunities for engagement that the military provided. This is equally true of families of the fallen, whose struggles are compounded by grief. Intervention is critical, before these challenges lead to significant mental health issues.</p>
+        <p>Your 100% tax deductible gift today will address the needs of veterans and survivors, and meet them where they are – beginning with mental health and wellness, and continuing to community support. Armed with these resources, you will empower them to serve and unite communities while also addressing our country's most pressing challenges.</p>
+      </div>
+
+      <!-- Donation card -->
+      <div class="donation-card" id="donation-card">
+        <h2>Donate to Travis Manion Foundation</h2>
+
+        <div class="tab-row">
+          <button class="tab-btn active" id="tab-once" type="button" data-tab="once">Give once</button>
+          <button class="tab-btn" id="tab-monthly" type="button" data-tab="monthly">Monthly 🧡</button>
+        </div>
+
+        <p class="amount-label" id="amount-label">Choose an amount to donate <strong>one-time</strong></p>
+
+        <div class="amount-grid">
+          <button class="amount-btn" type="button" data-amount="506">R$506</button>
+          <button class="amount-btn" type="button" data-amount="380">R$380</button>
+          <button class="amount-btn" type="button" data-amount="253">R$253</button>
+          <button class="amount-btn selected" id="btn-127" type="button" data-amount="127">R$127</button>
+        </div>
+
+        <div class="custom-amount">
+          <div class="custom-amount-left">
+            <span class="currency-tag" id="currency-tag">R$</span>
+          </div>
+          <input class="amount-input" id="amount-input" type="number" min="1" step="1" value="127" inputmode="numeric"/>
+          <div class="custom-amount-left" style="gap:4px;">
+            <span class="flag" id="currency-flag">🇧🇷</span>
+            <span class="currency-sub" id="currency-sub">BRL ∨</span>
+          </div>
+        </div>
+
+        <div class="dedicate-row">
+          <input type="checkbox" id="dedicate"/>
+          <label for="dedicate">Dedicate my donation</label>
+          <span class="info-icon">i</span>
+        </div>
+
+        <button class="donate-btn" id="donate-btn" type="button">Donate</button>
+        <div class="donate-message" id="donate-message"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROMO + BADGES + FAQ -->
+  <section class="promo-section">
+    <div class="promo-left-inner" style="flex:1;">
+      <p>All monthly donations of $25/month and up receive a <a href="#">limited-edition Travis Manion Foundation embroidered hat.</a></p>
+
+      <!-- Hat image placeholder (realistic soldier with American flag hat) -->
+      <div class="hat-placeholder" style="width:340px;height:198px;">
+        <div class="hat-placeholder-inner">
+          <!-- Person wearing hat illustration via CSS/SVG -->
+          <svg width="240" height="180" viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg">
+            <!-- Brick wall background -->
+            <rect width="240" height="180" fill="#8B4513"/>
+            <!-- Bricks -->
+            <g fill="none" stroke="#6b3410" stroke-width="0.5">
+              <rect x="0" y="0" width="40" height="18" fill="#c1440e"/>
+              <rect x="40" y="0" width="40" height="18" fill="#b8400b"/>
+              <rect x="80" y="0" width="40" height="18" fill="#c1440e"/>
+              <rect x="120" y="0" width="40" height="18" fill="#b03a09"/>
+              <rect x="160" y="0" width="40" height="18" fill="#c1440e"/>
+              <rect x="200" y="0" width="40" height="18" fill="#b8400b"/>
+              <!-- Row 2 (offset) -->
+              <rect x="-20" y="18" width="40" height="18" fill="#bf3d08"/>
+              <rect x="20" y="18" width="40" height="18" fill="#c1440e"/>
+              <rect x="60" y="18" width="40" height="18" fill="#b03a09"/>
+              <rect x="100" y="18" width="40" height="18" fill="#c1440e"/>
+              <rect x="140" y="18" width="40" height="18" fill="#bf3d08"/>
+              <rect x="180" y="18" width="40" height="18" fill="#c1440e"/>
+              <rect x="220" y="18" width="40" height="18" fill="#b8400b"/>
+              <rect x="0" y="36" width="40" height="18" fill="#c1440e"/>
+              <rect x="40" y="36" width="40" height="18" fill="#b8400b"/>
+              <rect x="80" y="36" width="40" height="18" fill="#c1440e"/>
+              <rect x="120" y="36" width="40" height="18" fill="#b03a09"/>
+              <rect x="160" y="36" width="40" height="18" fill="#c1440e"/>
+              <rect x="200" y="36" width="40" height="18" fill="#bf3d08"/>
+              <rect x="-20" y="54" width="40" height="18" fill="#b8400b"/>
+              <rect x="20" y="54" width="40" height="18" fill="#c1440e"/>
+              <rect x="60" y="54" width="40" height="18" fill="#b03a09"/>
+              <rect x="100" y="54" width="40" height="18" fill="#c1440e"/>
+              <rect x="140" y="54" width="40" height="18" fill="#bf3d08"/>
+              <rect x="180" y="54" width="40" height="18" fill="#c1440e"/>
+              <rect x="220" y="54" width="40" height="18" fill="#b8400b"/>
+              <rect x="0" y="72" width="40" height="18" fill="#c1440e"/>
+              <rect x="40" y="72" width="40" height="18" fill="#b03a09"/>
+              <rect x="80" y="72" width="40" height="18" fill="#c1440e"/>
+              <rect x="120" y="72" width="40" height="18" fill="#b8400b"/>
+              <rect x="160" y="72" width="40" height="18" fill="#bf3d08"/>
+              <rect x="200" y="72" width="40" height="18" fill="#c1440e"/>
+              <rect x="-20" y="90" width="40" height="18" fill="#bf3d08"/>
+              <rect x="20" y="90" width="40" height="18" fill="#c1440e"/>
+              <rect x="60" y="90" width="40" height="18" fill="#b8400b"/>
+              <rect x="100" y="90" width="40" height="18" fill="#c1440e"/>
+              <rect x="140" y="90" width="40" height="18" fill="#b03a09"/>
+              <rect x="180" y="90" width="40" height="18" fill="#c1440e"/>
+              <rect x="220" y="90" width="40" height="18" fill="#bf3d08"/>
+              <rect x="0" y="108" width="40" height="18" fill="#c1440e"/>
+              <rect x="40" y="108" width="40" height="18" fill="#b8400b"/>
+              <rect x="80" y="108" width="40" height="18" fill="#c1440e"/>
+              <rect x="120" y="108" width="40" height="18" fill="#bf3d08"/>
+              <rect x="160" y="108" width="40" height="18" fill="#b03a09"/>
+              <rect x="200" y="108" width="40" height="18" fill="#c1440e"/>
+              <rect x="-20" y="126" width="40" height="18" fill="#b8400b"/>
+              <rect x="20" y="126" width="40" height="18" fill="#c1440e"/>
+              <rect x="60" y="126" width="40" height="18" fill="#bf3d08"/>
+              <rect x="100" y="126" width="40" height="18" fill="#b03a09"/>
+              <rect x="140" y="126" width="40" height="18" fill="#c1440e"/>
+              <rect x="180" y="126" width="40" height="18" fill="#b8400b"/>
+              <rect x="0" y="144" width="40" height="18" fill="#c1440e"/>
+              <rect x="40" y="144" width="40" height="18" fill="#b03a09"/>
+              <rect x="80" y="144" width="40" height="18" fill="#c1440e"/>
+              <rect x="120" y="144" width="40" height="18" fill="#bf3d08"/>
+              <rect x="160" y="144" width="40" height="18" fill="#c1440e"/>
+              <rect x="200" y="144" width="40" height="18" fill="#b8400b"/>
+              <rect x="-20" y="162" width="40" height="18" fill="#b8400b"/>
+              <rect x="20" y="162" width="40" height="18" fill="#c1440e"/>
+              <rect x="60" y="162" width="40" height="18" fill="#b03a09"/>
+              <rect x="100" y="162" width="40" height="18" fill="#c1440e"/>
+              <rect x="140" y="162" width="40" height="18" fill="#bf3d08"/>
+              <rect x="180" y="162" width="40" height="18" fill="#c1440e"/>
+            </g>
+            <!-- Person body (blue shirt) -->
+            <ellipse cx="120" cy="185" rx="55" ry="28" fill="#2356a8"/>
+            <!-- Neck -->
+            <rect x="113" y="130" width="14" height="20" rx="4" fill="#d4a574"/>
+            <!-- Head -->
+            <ellipse cx="120" cy="118" rx="28" ry="30" fill="#d4a574"/>
+            <!-- Beard -->
+            <ellipse cx="120" cy="135" rx="20" ry="12" fill="#8B6542"/>
+            <!-- Hat brim -->
+            <rect x="82" y="94" width="76" height="6" rx="2" fill="#1a3a5c"/>
+            <!-- Hat crown -->
+            <rect x="88" y="60" width="64" height="38" rx="6" fill="#1e4a7a"/>
+            <!-- Hat strap -->
+            <rect x="88" y="88" width="64" height="8" rx="2" fill="#1a3a5c"/>
+            <!-- American flag patch on hat -->
+            <rect x="100" y="68" width="40" height="22" rx="2" fill="#B22234"/>
+            <rect x="100" y="72" width="40" height="4" fill="#fff"/>
+            <rect x="100" y="80" width="40" height="4" fill="#fff"/>
+            <rect x="100" y="88" width="40" height="2" fill="#fff"/>
+            <rect x="100" y="68" width="18" height="14" fill="#3C3B6E"/>
+            <g fill="#fff">
+              <circle cx="104" cy="72" r="1"/>
+              <circle cx="108" cy="72" r="1"/>
+              <circle cx="112" cy="72" r="1"/>
+              <circle cx="116" cy="72" r="1"/>
+              <circle cx="104" cy="76" r="1"/>
+              <circle cx="108" cy="76" r="1"/>
+              <circle cx="112" cy="76" r="1"/>
+              <circle cx="104" cy="80" r="1"/>
+              <circle cx="108" cy="80" r="1"/>
+              <circle cx="112" cy="80" r="1"/>
+              <circle cx="116" cy="76" r="1"/>
+            </g>
+            <!-- Eyes -->
+            <circle cx="110" cy="115" r="3" fill="#3a2510"/>
+            <circle cx="130" cy="115" r="3" fill="#3a2510"/>
+            <!-- Hat bill shadow -->
+            <rect x="82" y="94" width="76" height="2" rx="1" fill="rgba(0,0,0,0.2)"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="promo-right">
+      <!-- Badges -->
+      <div class="badges-row">
+        <div class="badge badge-candid">
+          <div style="font-size:18px;margin-bottom:2px;">🏆</div>
+          <div>Platinum</div>
+          <div>Transparency</div>
+          <div>2025</div>
+          <div style="margin-top:3px;font-size:8px;color:#888;">Candid.</div>
+        </div>
+        <div class="badge badge-great" style="font-size:7px;padding:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;">
+          <div style="font-size:16px;">⭐</div>
+          <div style="font-weight:900;font-size:9px;">GREAT</div>
+          <div>NONPROFITS</div>
+          <div style="font-weight:900;font-size:8px;background:rgba(255,255,255,0.2);padding:1px 4px;border-radius:2px;margin:1px 0;">2025 TOP-RATED</div>
+          <div style="font-size:6px;">NONPROFIT</div>
+        </div>
+        <div class="badge badge-cn" style="padding:8px 12px;">
+          <div style="font-size:18px;margin-bottom:2px;">✦</div>
+          <div style="font-size:8px;font-weight:700;">Charity</div>
+          <div style="font-size:9px;font-weight:700;">Navigator</div>
+          <div style="color:#f0a500;font-size:12px;letter-spacing:1px;">★★★★</div>
+          <div style="font-size:7px;color:#666;margin-top:2px;">FOUR STAR</div>
+        </div>
+        <div class="badge badge-ee" style="padding:10px 14px;">
+          <div style="font-size:20px;margin-bottom:3px;">⬡</div>
+          <div style="font-size:8px;font-weight:700;letter-spacing:0.5px;">Excellence</div>
+          <div style="font-size:8px;font-weight:700;color:#90EE90;">in Giving</div>
+          <div style="font-size:7px;margin-top:2px;color:#aaa;">CERTIFIED</div>
+          <div style="font-size:7px;font-weight:900;letter-spacing:1px;">TRANSPARENT</div>
+        </div>
+      </div>
+
+      <!-- FAQ -->
+      <div class="faq-section">
+        <h3>Frequently asked questions</h3>
+        <div class="faq-item">
+          <span>Is this donation tax deductible?</span>
+          <span class="faq-chevron">∨</span>
+        </div>
+        <div class="faq-item">
+          <span>Will I receive a receipt?</span>
+          <span class="faq-chevron">∨</span>
+        </div>
+        <div class="faq-item">
+          <span>Is my donation secure?</span>
+          <span class="faq-chevron">∨</span>
+        </div>
+        <div class="faq-item">
+          <span>Will the honoree or their family receive a letter notifying them of my donation?</span>
+          <span class="faq-chevron">∨</span>
+        </div>
+        <div class="faq-item">
+          <span>How can I submit a matching gift from my company to Travis Manion Foundation?</span>
+          <span class="faq-chevron">∨</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-left">
+        <div class="footer-logo">
+          <svg class="footer-logo-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 1L2 8v12c0 8.5 6.5 15 16 17 9.5-2 16-8.5 16-17V8L18 1z" fill="#333" stroke="#b5963e" stroke-width="1.2"/>
+            <text x="18" y="24" text-anchor="middle" font-family="serif" font-size="12" font-weight="bold" fill="#b5963e">T</text>
+          </svg>
+        </div>
+        <p class="footer-org-name">Travis Manion Foundation</p>
+        <p class="footer-address">
+          PO Box 1485<br/>
+          Doylestown, PA 18901 US
+        </p>
+        <a href="#" style="color:#c5a84f;font-size:12px;text-decoration:none;">Privacy Policy</a>
+        <div class="footer-social">
+          <div class="social-icon">f</div>
+          <div class="social-icon">✕</div>
+        </div>
+      </div>
+      <div class="footer-right">
+        <p class="footer-support-label">Donor Support</p>
+        <p class="footer-support-email">info@travismanion.org</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Copyright © 2026 · All rights reserved · <a href="#">Privacy Notice</a> · <a href="#">Terms of Service</a></p>
+      <p>Have an account? <a href="#" style="color:#c5a84f;">Sign in</a></p>
+    </div>
+  </footer>
+
+  <!-- Sticky Donate -->
+  <button class="sticky-donate" id="sticky-donate-btn" type="button">🧡 Donate</button>
+
+  <script>
+    const config = {
+      supabaseUrl: 'https://YOUR_PROJECT_REF.supabase.co',
+      supabaseAnonKey: 'YOUR_SUPABASE_ANON_KEY'
+    };
+
+    const currencyMeta = {
+      brl: { symbol: 'R$', label: 'BRL ∨', flag: '🇧🇷' },
+      usd: { symbol: '$', label: 'USD ∨', flag: '🇺🇸' },
+      eur: { symbol: '€', label: 'EUR ∨', flag: '🇪🇺' }
+    };
+
+    const presetAmounts = {
+      brl: { once: [506, 380, 253, 127], monthly: [200, 150, 100, 50] },
+      usd: { once: [100, 75, 50, 25], monthly: [50, 35, 25, 15] },
+      eur: { once: [100, 75, 50, 25], monthly: [50, 35, 25, 15] }
+    };
+
+    let selectedCurrency = 'brl';
+    let selectedInterval = 'once';
+
+    const currencySelect = document.getElementById('currency-select');
+    const currencyTag = document.getElementById('currency-tag');
+    const currencyFlag = document.getElementById('currency-flag');
+    const currencySub = document.getElementById('currency-sub');
+    const amountInput = document.getElementById('amount-input');
+    const amountLabel = document.getElementById('amount-label');
+    const donateBtn = document.getElementById('donate-btn');
+    const donateMessage = document.getElementById('donate-message');
+    const stickyDonateBtn = document.getElementById('sticky-donate-btn');
+
+    function setMessage(message) {
+      donateMessage.textContent = message || '';
+    }
+
+    function setLoading(isLoading) {
+      donateBtn.disabled = isLoading;
+      donateBtn.textContent = isLoading ? 'Redirecting…' : 'Donate';
+    }
+
+    function formatAmountLabel(value) {
+      const meta = currencyMeta[selectedCurrency] || currencyMeta.brl;
+      return `${meta.symbol}${value}`;
+    }
+
+    function renderAmounts() {
+      const meta = currencyMeta[selectedCurrency] || currencyMeta.brl;
+      currencyTag.textContent = meta.symbol;
+      currencyFlag.textContent = meta.flag;
+      currencySub.textContent = meta.label;
+
+      const amounts = (presetAmounts[selectedCurrency] && presetAmounts[selectedCurrency][selectedInterval]) ||
+        presetAmounts.brl[selectedInterval];
+
+      const buttons = Array.from(document.querySelectorAll('.amount-btn'));
+      buttons.forEach((btn, idx) => {
+        const value = amounts[idx] ?? amounts[amounts.length - 1];
+        btn.dataset.amount = String(value);
+        btn.textContent = formatAmountLabel(value);
+      });
+
+      const selectedBtn = document.querySelector('.amount-btn.selected');
+      const fallbackValue = amounts[amounts.length - 1];
+      const nextValue = selectedBtn ? Number(selectedBtn.dataset.amount) : fallbackValue;
+      amountInput.value = String(nextValue);
+
+      amountLabel.innerHTML = `Choose an amount to donate <strong>${selectedInterval === 'monthly' ? 'monthly' : 'one-time'}</strong>`;
+    }
+
+    function setTab(nextInterval) {
+      selectedInterval = nextInterval === 'monthly' ? 'monthly' : 'once';
+      document.getElementById('tab-once').classList.toggle('active', selectedInterval === 'once');
+      document.getElementById('tab-monthly').classList.toggle('active', selectedInterval === 'monthly');
+      renderAmounts();
+    }
+
+    function selectAmountButton(btn) {
+      document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      amountInput.value = String(Number(btn.dataset.amount || '0'));
+    }
+
+    async function createCheckoutSession() {
+      const amount = Number(amountInput.value);
+      const dedicate = Boolean(document.getElementById('dedicate').checked);
+
+      const functionsBase = `${config.supabaseUrl.replace(/\/$/, '')}/functions/v1`;
+      const res = await fetch(`${functionsBase}/create-checkout-session`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'apikey': config.supabaseAnonKey,
+          'Authorization': `Bearer ${config.supabaseAnonKey}`
+        },
+        body: JSON.stringify({
+          amount,
+          currency: selectedCurrency,
+          interval: selectedInterval,
+          dedicate
+        })
+      });
+
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || 'Failed to create checkout session');
+      return data;
+    }
+
+    async function handleDonate() {
+      setMessage('');
+      setLoading(true);
+      try {
+        const { url } = await createCheckoutSession();
+        if (!url) throw new Error('Missing Stripe Checkout URL');
+        window.location.href = url;
+      } catch (e) {
+        setLoading(false);
+        setMessage(e && e.message ? e.message : 'Payment failed');
+      }
+    }
+
+    document.querySelectorAll('[data-tab]').forEach(btn => {
+      btn.addEventListener('click', () => setTab(btn.dataset.tab));
+    });
+
+    document.querySelectorAll('.amount-btn').forEach(btn => {
+      btn.addEventListener('click', () => selectAmountButton(btn));
+    });
+
+    currencySelect.addEventListener('change', () => {
+      selectedCurrency = currencySelect.value || 'brl';
+      renderAmounts();
+    });
+
+    donateBtn.addEventListener('click', handleDonate);
+
+    stickyDonateBtn.addEventListener('click', () => {
+      const card = document.getElementById('donation-card');
+      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      donateBtn.focus({ preventScroll: true });
+    });
+
+    amountInput.addEventListener('input', () => {
+      const val = Number(amountInput.value);
+      if (!Number.isFinite(val) || val <= 0) return;
+      document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('selected'));
+    });
+
+    document.querySelectorAll('.faq-item').forEach(item => {
+      item.addEventListener('click', () => {
+        const chevron = item.querySelector('.faq-chevron');
+        chevron.textContent = chevron.textContent === '∨' ? '∧' : '∨';
+      });
+    });
+
+    (function init() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('success') === '1') setMessage('Payment completed. Thank you!');
+      if (params.get('canceled') === '1') setMessage('Payment canceled.');
+      currencySelect.value = selectedCurrency;
+      setTab('once');
+    })();
+  </script>
+</body>
+</html>
